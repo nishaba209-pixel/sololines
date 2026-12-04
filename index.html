@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sololines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, literary, unhurried: a salon, not a feed
+   IDEA: a long dinner table where an essay is served and the guests argue over it
+   PICTURE: the table in perspective, lamps lit, chairs drawn up
+   COLOUR and TYPE: claret field, white page, teal accent; Newsreader to read, Instrument Sans to act
+   LAYOUT: masthead, claret band, then one reading column or two list columns */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#1c1b1f,#ebe9e4);--mut:light-dark(#5f5d66,#a8a6b0);--line:light-dark(#e6e2e7,#2c2e35);--soft:light-dark(#f6f3f6,#1a1c22);--cl:light-dark(#7a1f2b,#3a141b);--cl2:light-dark(#7a1f2b,#e8949f);--te:light-dark(#0d6b6a,#72d6cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.serif,h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance}
+a{color:var(--te)}.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+:focus-visible{outline:3px solid var(--te);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.mast{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.mast .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:12px}
+.logo{font:600 24px/1 Newsreader,Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo span{color:var(--cl2)}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a.on{background:var(--soft);color:var(--cl2)}
+.btn{font:600 15px/1 "Instrument Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.s{min-height:36px;padding:0 12px;font-size:14px}
+.lnk{background:none;border:0;color:var(--mut);font:600 14px "Instrument Sans",sans-serif;cursor:pointer;padding:8px 6px;min-height:36px}
+.lnk:hover{color:var(--te)}.lnk.on{color:var(--te)}.lnk.warn{color:var(--cl2)}
+</style>
+<header class="mast"><div class="wrap">
+  <a class="logo" href="#home" id="logo">Sololines</a>
+  <nav id="nav"><a href="#home">Home</a><a href="#essays">Essays</a><a href="#talk">Conversations</a><a href="#guidelines">Guidelines</a><a href="#about">About</a></nav>
+  <div id="who"></div>
+</div></header>
+
+<style>
+.hero{background:var(--cl);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(36px,5.4vw,56px);margin:0 0 14px;color:#fff}
+.hero p{font:400 20px/1.45 Newsreader,Georgia,serif;margin:0 0 24px;color:#f4dfe2;max-width:30em}
+.hero .btn{background:#fff;color:#3a0d15;border-color:#fff}.hero .btn.g{background:transparent;color:#fff;border-color:#ffffff66}
+.hero svg{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 20px 50px #0005}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.band{padding-block:clamp(28px,4vw,56px)}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.kick{font-size:13px;font-weight:600;color:var(--cl2);margin:0 0 10px}
+.feat{display:block;text-decoration:none;color:inherit;border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:8px}
+.feat h2{font-size:clamp(30px,4vw,44px);margin:0 0 10px}.feat p{font:400 20px/1.45 Newsreader,Georgia,serif;color:var(--mut);margin:0 0 12px}
+.feat img,.cover{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:10px;margin-bottom:18px;display:block}
+.item{display:block;text-decoration:none;color:inherit;padding:18px 0;border-bottom:1px solid var(--line)}
+.item h3{font-size:24px;margin:4px 0 6px}.item p{margin:0 0 6px;color:var(--mut);font:400 17px/1.45 Newsreader,Georgia,serif}
+.item:hover h3{color:var(--cl2)}
+.meta{font-size:13px;color:var(--mut)}.tags{font-size:13px;color:var(--te);font-weight:600}
+.qotw{background:var(--soft);border-radius:12px;padding:22px;margin-bottom:28px}
+.qotw h3{font-size:24px;margin:0 0 14px;font-weight:400;font-style:italic}
+.th{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.th b{font:600 19px/1.25 Newsreader,Georgia,serif}.th:hover b{color:var(--cl2)}
+.th .n{font-size:13px;color:var(--mut);text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mut);margin-right:6px}
+.pill.c{color:var(--cl2)}
+.sample{font-size:13px;color:var(--mut);margin-top:16px}
+.empty{color:var(--mut);padding:24px 0;font-style:italic}
+</style>
+<main id="app"></main>
+
+<style>
+.read{max-width:690px;margin:0 auto}
+.read h1{font-size:clamp(34px,5vw,50px);margin:10px 0 12px}
+.sub{font:400 22px/1.4 Newsreader,Georgia,serif;color:var(--mut);margin:0 0 16px}
+.prose{font:400 19px/1.7 Newsreader,Georgia,serif}
+.prose h2{font-size:28px;margin:1.6em 0 .4em}.prose h3,.prose h4{font-size:22px;margin:1.4em 0 .3em}
+.prose blockquote{margin:1.2em 0;padding:2px 0 2px 20px;border-left:3px solid var(--te);color:var(--mut);font-style:italic}
+.prose .pull{font-size:clamp(24px,3vw,30px);line-height:1.3;font-style:italic;color:var(--cl2);border-block:1px solid var(--line);padding:18px 0;margin:1.4em 0;text-align:center}
+.prose pre{background:var(--soft);padding:14px;border-radius:8px;font-size:14px}
+.prose code{font-size:.85em;background:var(--soft);padding:1px 5px;border-radius:4px}.prose pre code{background:none;padding:0}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.fn a{cursor:pointer;color:var(--te);font-size:.75em;padding:0 2px}
+.notes{font-size:15px;color:var(--mut);border-top:1px solid var(--line);margin-top:2.4em;padding-top:1em}
+.end{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:40px;padding-top:24px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}.pn a{text-decoration:none;color:var(--ink)}.pn small{display:block;color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
+.chip{border:1px solid var(--line);border-radius:99px;padding:8px 14px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,textarea,select{font:16px/1.5 "Instrument Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{font-family:Newsreader,Georgia,serif;font-size:18px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.yr{font:600 30px Newsreader,Georgia,serif;color:var(--cl2);margin:34px 0 0}
+.post{padding:16px 0 8px}
+.post .hd{font-size:14px;color:var(--mut)}.post .hd b{color:var(--ink)}
+.badge{font-size:11px;font-weight:600;background:var(--cl2);color:var(--bg);padding:2px 7px;border-radius:99px;margin-left:4px}
+.badge.w{background:var(--soft);color:var(--cl2);border:1px solid var(--line)}
+.post .prose{font-size:18px}.post .prose p{margin:.5em 0}
+.kids{margin-left:clamp(12px,3vw,28px);border-left:2px solid var(--line);padding-left:clamp(10px,2.4vw,22px)}
+.kids:empty{display:none}.kids .kids .kids .kids{margin-left:0;border:0;padding-left:0}
+.gone{color:var(--mut);font-style:italic;font-size:15px}
+.composer{background:var(--soft);border-radius:12px;padding:16px;margin-top:28px}
+.rt{font-size:14px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:10px}
+.hint{font-size:13px;color:var(--mut)}
+.mod{display:flex;flex-wrap:wrap;gap:4px;background:var(--soft);padding:8px 10px;border-radius:10px;margin:14px 0}
+.desk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+@media(max-width:900px){.desk{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.panel h3{font-size:20px;margin:0 0 8px}.panel li{margin:6px 0}.panel ul{padding-left:18px;margin:0}
+.tabs{display:flex;gap:4px;margin:14px 0 6px}
+.preview{border:1px solid var(--line);border-radius:8px;padding:6px 18px;min-height:300px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:520px){.two{grid-template-columns:1fr}}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400}.chk input{width:auto}
+</style>
+
+<style>
+footer{background:var(--cl);color:#f4dfe2;margin-top:48px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;padding-block:32px}
+footer b{font:600 22px Newsreader,Georgia,serif;color:#fff;display:block}footer a{color:#fff}
+footer .lnk{color:#f4dfe2;padding-left:0}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:20}
+.modal[hidden]{display:none}
+.box{background:var(--bg);color:var(--ink);border-radius:14px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.box h3{font-size:24px;margin:0 0 8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-size:15px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+</style>
+<footer><div class="wrap">
+  <div><b id="fname">Sololines</b><span id="ftag">Slow thinking for curious people</span></div>
+  <div><a href="#essays">Essays</a> · <a href="#talk">Conversations</a> · <a href="#guidelines">Guidelines</a> · <a href="#about">About</a><br><button class="lnk" data-a="desk" id="deskbtn">Writer's desk</button></div>
+</div></footer>
+<div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" id="box"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const K='longtable-v1',CATS=['Essays','Philosophy','Science','Technology','Culture','Books'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fdate=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})};
+const fts=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+const T=(d,h)=>{const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd,h||9).getTime()};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||uid();
+const rt=b=>Math.max(1,Math.round(String(b).split(/\s+/).length/230));
+let S,W=false,draft='',replyTo=null,lastSel=null,editing=null,tab='w';
+try{W=sessionStorage.getItem('lt-w')==='1'}catch(e){}
+
+function P(id,parent,author,body,d,h,x){return Object.assign({id,parent,author,body,ts:T(d,h),ins:[],rep:0,repBy:[]},x||{})}
+function seed(){
+ const O='The Editor';
+ const posts=[
+ {slug:'on-changing-ones-mind',title:"On Changing One's Mind",subtitle:'Why the best conversations end somewhere other than where they began',tags:['philosophy','conversation'],date:'2026-11-20',featured:true,body:`Most arguments are not lost; they are abandoned. Someone gets tired, or late for dinner, or decides the other person is unreachable. Very few end with the sentence that ought to be the whole point of talking: *I think you're right, and I was wrong.*
+
+That sentence is rare not because people are stubborn, but because we have built conversation as a contest. A contest has a winner, and the loser pays. If changing your mind is losing, then the rational move is never to do it in public.
+
+>> A good conversation ends somewhere neither person could have reached alone.
+
+## The cost of being persuaded
+
+Consider what it takes to be persuaded. You must hold your belief loosely enough to examine it, admit the examination found something, and then say so out loud, in front of the person who did the finding. Each step carries a small social price.[^1]
+
+The trick, I think, is to move the price. In the conversations I value most, the person who changes their mind is not the loser but the one who leaves with something new. The other person merely got to be right, which is pleasant but teaches nothing.
+
+## A few habits that help
+
+- State the other view so well its holder would sign it.
+- Say what evidence would change your mind *before* the evidence arrives.
+- Treat "I don't know" as a full sentence.
+
+None of this is new. Socrates was doing it in the marketplace two and a half thousand years ago, and Athens made him drink hemlock for it. We can probably manage a comment section.
+
+[^1]: Psychologists describe a pressure toward consistency: once we commit to a position publicly, we feel bound to defend it.`},
+ {slug:'the-library-is-a-machine-for-slowness',title:'The Library Is a Machine for Slowness',subtitle:'Notes on browsing, boredom and the shelf next to the one you wanted',tags:['books','culture'],date:'2026-10-30',body:`The search box gives you exactly what you asked for, which is its great virtue and its quiet failing. You cannot ask for the book you don't yet know you need.
+
+A library shelf does something else. You walk in looking for one title and leave with the one beside it, because whoever catalogued them decided, decades ago, that they belonged together. The shelf is an argument about how ideas are related, set in wood.
+
+>> Browsing is what curiosity looks like when it is allowed to wander.
+
+## Friction as a feature
+
+We usually treat friction as a problem to engineer away. But some friction is load-bearing. The walk to the stacks, the time it takes to read a spine, the weight of a book in your hand: these slow you down just enough to notice things.
+
+> Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.
+> — Francis Bacon, *Of Studies* (1625)
+
+I don't want to romanticise inconvenience. Search is a miracle, and I use it every day. I only want to keep a little room in my life for the shelf next to the one I wanted.`},
+ {slug:'what-a-thermometer-knows',title:'What a Thermometer Knows',subtitle:'Measurement, meaning, and the strange confidence of numbers',tags:['science','philosophy'],date:'2026-09-12',body:`A thermometer does not know what temperature is. It knows how much a column of liquid expands, or how a resistance changes, and we have agreed to call that number "temperature".
+
+This sounds pedantic, but it opens onto something deep. Every measurement is a small theory. To trust the number, you have to trust the story connecting the instrument to the world.[^1]
+
+>> Every number is a sentence with most of its words left out.
+
+## When the story breaks
+
+Usually the story holds, and we can forget it. But at the edges (very hot, very cold, very small) instruments start telling us about themselves instead of the world, and the hidden theory becomes visible again.
+
+That is worth remembering whenever a figure arrives looking clean and confident. Ask what it measured, how, and what had to be true for the number to mean what it seems to mean.
+
+[^1]: Early thermometry had to settle on fixed points, such as the freezing and boiling of water, before readings from different instruments could be compared.`}];
+ const ow={owner:true};
+ const threads=[
+ {id:'t1',cat:'Essays',postId:'on-changing-ones-mind',title:"Discuss: On Changing One's Mind",posts:[
+  P('a1',null,O,"Thread for the essay. Where is it wrong? I'd especially like to hear from anyone who thinks the *price* of changing one's mind is doing useful work.",'2026-11-20',10,ow),
+  P('a2',null,'Mira',"I like the idea of moving the price, but isn't some of it useful? If changing your mind cost nothing, people would do it carelessly.",'2026-11-21',8),
+  P('a3','a2','Tomás',"> If changing your mind cost nothing, people would do it carelessly.\n\nMaybe, but I've rarely met anyone whose problem was changing their mind *too easily* on things that mattered. The failure runs the other way.",'2026-11-21',12),
+  P('a4','a3','Ananya',"I have, though. Online, plenty of people adopt whatever the last confident voice said. Cheap persuasion and stubbornness can live in the same person, on different topics.",'2026-11-22',9,{ins:['Mira','Tomás']}),
+  P('a5',null,'Daniel',"The habit of naming what would change your mind *in advance* is the one I'd keep. It's hard to fake.",'2026-11-23',18)]},
+ {id:'t2',cat:'Essays',postId:'the-library-is-a-machine-for-slowness',title:'Discuss: The Library Is a Machine for Slowness',posts:[
+  P('b1',null,O,'Thread for the essay. What was the best book you found by accident?','2026-10-30',10,ow),
+  P('b2',null,'Mira','The Bacon line is doing a lot of work here. Which books do you chew, and which do you only taste?','2026-11-02',20)]},
+ {id:'t3',cat:'Essays',postId:'what-a-thermometer-knows',title:'Discuss: What a Thermometer Knows',posts:[P('c1',null,O,'Thread for the essay. Is there a number you trust that you probably shouldn\'t?','2026-09-12',10,ow)]},
+ {id:'t4',cat:'Philosophy',qotw:true,pinned:true,title:'Question of the Week: a belief you no longer hold',posts:[
+  P('d1',null,O,'What is a belief you held firmly five years ago and no longer hold, and what actually changed it? An argument, an experience, or just time?','2026-11-30',9,ow),
+  P('d2',null,'Daniel',"That being an expert in one field makes you a careful thinker in others. Watching smart colleagues talk confidently outside their lane cured me of it, and then I caught myself doing it.",'2026-12-01',11),
+  P('d3','d2','Ananya',"Did anything replace it? Or do you now just distrust everyone equally?",'2026-12-02',14)]},
+ {id:'t5',cat:'Philosophy',title:'Is steelmanning ever a mistake?',posts:[
+  P('e1',null,'Ananya',"We praise steelmanning, but sometimes the strongest version of a view is one *nobody actually holds*. Then you're debating a ghost and ignoring the people in front of you. When should you argue with the view as stated?",'2026-11-25',16),
+  P('e2',null,'Tomás',"Maybe do both: answer the view as stated first, so the person feels heard, then the strongest version, so the argument gets somewhere.",'2026-11-26',9)]},
+ {id:'t6',cat:'Technology',title:'Does writing with AI change what we think, or only how fast?',posts:[
+  P('f1',null,'Tomás',"Writing has always been how I find out what I think. If a tool drafts the first version, do I lose the finding-out part, or just the typing?",'2026-11-28',21),
+  P('f2',null,'Mira',"Depends whether you argue with the draft or accept it. Argued with, it's a sparring partner. Accepted, it's a ghostwriter for a self you never met.",'2026-11-29',8)]}];
+ return{site:{name:'Sololines',tagline:'Slow thinking for curious people',owner:O,about:`**Sololines** is a small publication for long-form essays and the conversations they start.\n\nI write about philosophy, science, technology, culture and books. Each essay ends with an open thread where readers can disagree, add evidence, and change each other's minds, slowly.\n\n## Why "Sololines"\n\nEvery essay here starts as a line of thought written alone. The conversations are where those solo lines meet other people's, and where the best ideas tend to turn up.`},posts,threads,banned:[],user:null,pass:null}}
+function load(){try{const r=localStorage.getItem(K);if(r){S=JSON.parse(r);if(S.site.name==='The Long Table'){S.site.name='Sololines';S.site.about=seed().site.about}return}}catch(e){}S=seed()}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Could not save in this browser: storage is full or blocked.')}}
+
+function inline(t){return esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>').replace(/\[\^(\w+)\]/g,'<sup class=fn><a role=button tabindex=0 data-a=fn data-n="$1">$1</a></sup>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|#[\w-]+)\)/g,'<a href="$2">$1</a>')}
+function md(src){
+ const notes=[],lines=[];
+ String(src||'').replace(/\r/g,'').split('\n').forEach(l=>{const m=l.match(/^\[\^(\w+)\]:\s*(.*)$/);m?notes.push([m[1],m[2]]):lines.push(l)});
+ let out='',para=[],list=null,quote=[],code=null;
+ const flush=()=>{if(para.length){out+='<p>'+inline(para.join(' '))+'</p>';para=[]}if(list){out+=`<${list.t}>`+list.i.map(x=>'<li>'+inline(x)+'</li>').join('')+`</${list.t}>`;list=null}if(quote.length){out+='<blockquote>'+md(quote.join('\n'))+'</blockquote>';quote=[]}};
+ for(const l of lines){let m;
+  if(code){if(/^```/.test(l)){out+='<pre><code>'+esc(code.join('\n'))+'</code></pre>';code=null}else code.push(l);continue}
+  if(/^```/.test(l)){flush();code=[];continue}
+  if(!l.trim()){flush();continue}
+  if(m=l.match(/^(#{1,3})\s+(.*)/)){flush();const n=m[1].length+1;out+=`<h${n}>${inline(m[2])}</h${n}>`;continue}
+  if(/^>>/.test(l)){flush();out+='<aside class=pull>'+inline(l.replace(/^>>\s?/,''))+'</aside>';continue}
+  if(/^>/.test(l)){if(para.length||list)flush();quote.push(l.replace(/^>\s?/,''));continue}
+  if(/^(-{3,}|\*{3,})$/.test(l.trim())){flush();out+='<hr>';continue}
+  if(m=l.match(/^\s*([-*]|\d+\.)\s+(.*)/)){const t=/\d/.test(m[1])?'ol':'ul';if(para.length||quote.length||(list&&list.t!==t))flush();list=list||{t,i:[]};list.i.push(m[2]);continue}
+  if(quote.length||list)flush();para.push(l.trim())}
+ if(code)out+='<pre><code>'+esc(code.join('\n'))+'</code></pre>';
+ flush();
+ if(notes.length)out+='<ol class=notes>'+notes.map(([n,t])=>`<li id="fn-${esc(n)}">${inline(t)}</li>`).join('')+'</ol>';
+ return out}
+
+const pub=()=>S.posts.filter(p=>!p.draft).sort((a,b)=>b.date.localeCompare(a.date));
+const vis=t=>W||!t.hidden;
+const last=t=>Math.max(...t.posts.map(p=>p.ts));
+const nrep=t=>t.posts.filter(p=>!p.del&&(W||!p.hidden)).length-1;
+const who=()=>W?S.site.owner:S.user;
+const canPost=()=>W||(S.user&&!S.banned.includes(S.user));
+const threadFor=s=>S.threads.find(t=>t.postId===s);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+function modal(h){$('#box').innerHTML=h;$('#modal').hidden=false;const f=$('#box input,#box textarea');f&&f.focus()}
+function close(){$('#modal').hidden=true}
+function ask(msg,yes,fn){modal(`<h3>Are you sure?</h3><p>${esc(msg)}</p><div class=row><button class="btn g" data-a=close>Cancel</button><button class=btn id=yes>${esc(yes)}</button></div>`);$('#yes').onclick=()=>{close();fn()}}
+
+const svg=`<svg viewBox="0 0 520 340" role="img" aria-label="A long table set for conversation, lamps lit above it"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient><linearGradient id="wl" x2="0" y2="1"><stop offset="0" stop-color="#2e0a11"/><stop offset="1" stop-color="#55161f"/></linearGradient><linearGradient id="cl" x2="0" y2="1"><stop offset="0" stop-color="#e9e1e3"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="sh" x2="0" y2="1"><stop offset="0" stop-color="#c98a2e"/><stop offset="1" stop-color="#f2c062"/></linearGradient></defs>
+<rect width="520" height="340" fill="url(#wl)"/><rect y="196" width="520" height="144" fill="#1c060b" opacity=".55"/>
+<rect x="226" y="62" width="68" height="98" rx="34" fill="#16484d"/><path d="M260 62v98M226 112h68" stroke="#ffffff22" stroke-width="3"/><circle cx="276" cy="86" r="5" fill="#fff8" />
+<circle cx="260" cy="150" r="70" fill="url(#gl)"/><circle cx="260" cy="220" r="110" fill="url(#gl)" opacity=".8"/><circle cx="260" cy="300" r="160" fill="url(#gl)" opacity=".55"/>
+<g fill="#1a050a" stroke="#ffffff1a" stroke-width="1.5"><rect x="168" y="156" width="16" height="29" rx="3"/><rect x="117" y="184" width="26" height="44" rx="4"/><rect x="57" y="217" width="38" height="62" rx="5"/><rect x="336" y="156" width="16" height="29" rx="3"/><rect x="377" y="184" width="26" height="44" rx="4"/><rect x="425" y="217" width="38" height="62" rx="5"/></g>
+<path d="M210 160h100l166 170H44z" fill="url(#cl)"/><path d="M44 330h432v10H44z" fill="#bfb2b5"/><path d="M210 160h100" stroke="#fff" stroke-width="2"/>
+<path d="M253 160h14l34 170h-82z" fill="#0d6b6a" opacity=".9"/>
+<g fill="#fff" stroke="#00000026"><ellipse cx="231" cy="185" rx="9" ry="3"/><ellipse cx="289" cy="185" rx="9" ry="3"/><ellipse cx="203" cy="225" rx="15" ry="5"/><ellipse cx="317" cy="225" rx="15" ry="5"/><ellipse cx="160" cy="282" rx="24" ry="8"/><ellipse cx="360" cy="282" rx="24" ry="8"/></g>
+<g fill="#7a1f2b"><rect x="226" y="178" width="5" height="7" rx="1"/><rect x="318" y="214" width="8" height="11" rx="2"/><rect x="146" y="266" width="11" height="16" rx="2"/></g>
+<path d="M228 300q32-14 32-2q0-12 32 2l-4 30q-28-10-28 0q0-10-28 0z" fill="#fff" stroke="#00000033"/><path d="M260 298v32" stroke="#0003"/><path d="M238 308h16M238 315h14M266 308h16M266 315h14" stroke="#0002" stroke-width="2"/>
+<g stroke="#00000080" stroke-width="1.5"><path d="M260 0v104M200 0v62M320 0v62M120 0v22M400 0v22"/></g>
+<g fill="url(#sh)"><path d="M256 104h8l5 9h-18z"/><path d="M194 62h12l9 15h-30z"/><path d="M314 62h12l9 15h-30z"/><path d="M110 22h20l17 27h-54z"/><path d="M390 22h20l17 27h-54z"/></g>
+<g fill="#fff4d6"><ellipse cx="260" cy="113" rx="9" ry="1.6"/><ellipse cx="200" cy="77" rx="15" ry="2.4"/><ellipse cx="320" cy="77" rx="15" ry="2.4"/><ellipse cx="120" cy="49" rx="27" ry="4"/><ellipse cx="400" cy="49" rx="27" ry="4"/></g>
+<g fill="url(#gl)"><circle cx="120" cy="58" r="44"/><circle cx="400" cy="58" r="44"/><circle cx="200" cy="82" r="28"/><circle cx="320" cy="82" r="28"/></g></svg>`;
+
+function item(p){return `<a class=item href="#essay-${p.slug}"><span class=meta>${fdate(p.date)} · ${rt(p.body)} min read</span><h3>${esc(p.title)}</h3>${p.subtitle?`<p>${esc(p.subtitle)}</p>`:''}<span class=tags>${p.tags.map(t=>'#'+esc(t)).join('  ')}</span></a>`}
+function titem(t){const n=nrep(t);return `<a class=th href="#thread-${t.id}"><div><b>${esc(t.title)}</b><div class=meta><span class="pill c">${esc(t.cat)}</span>${t.pinned?'<span class=pill>Pinned</span>':''}${t.locked?'<span class=pill>Locked</span>':''}${t.hidden?'<span class=pill>Hidden</span>':''}started by ${esc(t.posts[0].author)}</div></div><div class=n>${n} ${n===1?'reply':'replies'}<br>${fts(last(t))}</div></a>`}
+
+function home(){
+ const ps=pub(),f=ps.find(p=>p.featured)||ps[0],q=S.threads.find(t=>t.qotw&&vis(t));
+ const act=S.threads.filter(vis).sort((a,b)=>last(b)-last(a)).slice(0,5);
+ return `<section class=hero><div class=wrap><div><h1>${esc(S.site.name)}</h1><p>${esc(S.site.tagline)}. Long essays, and a table where readers argue over them in good faith.</p><div class=acts><a class=btn href="#essays">Read the essays</a><a class="btn g" href="#talk">Join a conversation</a></div></div>${svg}</div></section>
+ <section class="band"><div class="wrap cols"><div>${f?`<p class=kick>Featured essay</p><a class=feat href="#essay-${f.slug}">${f.cover?`<img src="${f.cover}" alt="">`:''}<h2>${esc(f.title)}</h2><p>${esc(f.subtitle||'')}</p><span class=meta>${fdate(f.date)} · ${rt(f.body)} min read</span></a>`:'<p class=empty>No essays yet. Open the Writer\'s desk to publish your first.</p>'}
+ <p class=kick style="margin-top:28px">Recent essays</p>${ps.filter(p=>p!==f).slice(0,4).map(item).join('')||'<p class=empty>More essays soon.</p>'}</div>
+ <aside>${q?`<div class=qotw><p class=kick>Question of the week</p><h3>${esc(q.posts[0].body)}</h3><a class="btn s" href="#thread-${q.id}">Answer it</a></div>`:''}
+ <p class=kick>Active conversations</p>${act.map(titem).join('')}<p class=sample>The essays, readers and threads you see here are sample content. Replace them from the Writer's desk.</p></aside></div></section>`}
+
+function essays(tag){
+ const all=[...new Set(pub().flatMap(p=>p.tags))].sort();
+ setTimeout(()=>{const i=$('#q');i&&(i.oninput=()=>elist(tag,i.value))},0);
+ return `<section class=band><div class=wrap><div class=read><h1>${tag?'#'+esc(tag):'Essays'}</h1><input id=q type=search placeholder="Search essays" aria-label="Search essays"><div class=bar><a class="chip${tag?'':' on'}" href="#essays">All</a>${all.map(t=>`<a class="chip${t===tag?' on':''}" href="#tag-${slug(t)}">${esc(t)}</a>`).join('')}</div><div id=elist>${elistH(tag,'')}</div></div></div></section>`}
+function elistH(tag,q){
+ q=q.toLowerCase();const ps=pub().filter(p=>(!tag||p.tags.some(t=>slug(t)===tag))&&(!q||(p.title+p.subtitle+p.body+p.tags).toLowerCase().includes(q)));
+ if(!ps.length)return '<p class=empty>Nothing matches that.</p>';
+ let y='',h='';for(const p of ps){const py=p.date.slice(0,4);if(py!==y){y=py;h+=`<p class=yr>${y}</p>`}h+=item(p)}return h}
+function elist(tag,q){$('#elist').innerHTML=elistH(tag,q)}
+
+function essay(s){
+ const p=S.posts.find(x=>x.slug===s&&(W||!x.draft));if(!p)return nf();
+ const ps=pub(),i=ps.indexOf(p),nx=ps[i-1],pv=ps[i+1];
+ document.title=p.title+' · '+S.site.name;
+ return `<section class=band><div class="wrap"><article class=read>${p.draft?'<span class="badge w">Draft</span>':''}<p class=tags>${p.tags.map(t=>`<a href="#tag-${slug(t)}">#${esc(t)}</a>`).join(' ')}</p><h1>${esc(p.title)}</h1>${p.subtitle?`<p class=sub>${esc(p.subtitle)}</p>`:''}<p class=meta>By ${esc(S.site.owner)} · ${fdate(p.date)} · ${rt(p.body)} min read</p>${p.cover?`<img class=cover src="${p.cover}" alt="">`:''}
+ <div class=prose>${md(p.body)}</div>
+ <div class=end><button class=btn data-a=discuss data-s="${p.slug}">Discuss this essay${threadFor(p.slug)?` (${nrep(threadFor(p.slug))})`:''}</button>${W?`<span><a class="btn g s" href="#edit-${p.slug}">Edit</a> <button class="btn g s" data-a=delpost data-s="${p.slug}">Delete</button></span>`:''}</div>
+ <div class=pn><div>${pv?`<a href="#essay-${pv.slug}"><small>Older</small>${esc(pv.title)}</a>`:''}</div><div style="text-align:right">${nx?`<a href="#essay-${nx.slug}"><small>Newer</small>${esc(nx.title)}</a>`:''}</div></div></article></div></section>`}
+
+function talk(cat){
+ const ts=S.threads.filter(t=>vis(t)&&(!cat||slug(t.cat)===cat)).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||last(b)-last(a));
+ return `<section class=band><div class=wrap><div class=read><h1>Conversations</h1><p class=sub>Threads for every essay, plus anything else worth thinking about slowly.</p><div class=bar><a class="chip${cat?'':' on'}" href="#talk">All</a>${CATS.map(c=>`<a class="chip${slug(c)===cat?' on':''}" href="#cat-${slug(c)}">${c}</a>`).join('')}</div><div class=row style="margin-bottom:8px"><span class=hint>${ts.length} threads</span><button class=btn data-a=newthread>Start a thread</button></div>${ts.map(titem).join('')||'<p class=empty>No threads here yet. Start the first one.</p>'}</div></div></section>`}
+
+function postH(t,p,i){
+ const gone=p.del||p.hidden;
+ if(gone&&!W)return `<div class="post gone" id="p-${p.id}">${p.del?'This reply was removed.':'This reply was hidden by the moderator.'}</div>`;
+ if(p.del)return `<div class="post gone" id="p-${p.id}">Removed: reply by ${esc(p.author)}.</div>`;
+ const mine=S.user&&p.ins.includes(S.user),open=!t.locked;
+ return `<div class=post id="p-${p.id}"><div class=hd><b>${esc(p.author)}</b>${p.owner?'<span class=badge>Author</span>':''}${S.banned.includes(p.author)?'<span class="badge w">Banned</span>':''}${p.hidden?'<span class="badge w">Hidden</span>':''} · ${fts(p.ts)}${W&&p.rep?` · <span style="color:var(--cl2)">Reported ×${p.rep}</span>`:''}</div>
+ <div class=prose data-pid="${p.id}">${md(p.body)}</div>
+ <div>${open?`<button class=lnk data-a=reply data-id="${p.id}">Reply</button><button class=lnk data-a=quote data-id="${p.id}">Quote</button>`:''}${S.user&&!W?`<button class="lnk${mine?' on':''}" data-a=ins data-id="${p.id}" aria-pressed="${mine}">${mine?'You found this insightful':'Insightful'}</button><button class=lnk data-a=report data-id="${p.id}">Report</button>`:''}${W?`<span class=meta> · ${p.ins.length} found insightful</span><button class=lnk data-a=hide data-id="${p.id}">${p.hidden?'Unhide':'Hide'}</button>${i?`<button class="lnk warn" data-a=del data-id="${p.id}">Delete</button>`:''}${p.owner?'':`<button class="lnk warn" data-a=ban data-n="${esc(p.author)}">${S.banned.includes(p.author)?'Unban':'Ban'} ${esc(p.author)}</button>`}`:''}</div></div>`}
+function tree(t,par){
+ return t.posts.slice(1).filter(p=>p.parent===par).map(p=>{const k=tree(t,p.id);if((p.del||p.hidden)&&!W&&!k)return '';return postH(t,p,1)+`<div class=kids>${k}</div>`}).join('')}
+function thread(id){
+ const t=S.threads.find(x=>x.id===id);if(!t||!vis(t))return nf();
+ document.title=t.title+' · '+S.site.name;
+ const ess=t.postId&&S.posts.find(p=>p.slug===t.postId),rp=replyTo&&t.posts.find(p=>p.id===replyTo);
+ let comp;
+ if(t.locked)comp='<p class=composer>This thread is locked. You can still read it.</p>';
+ else if(!who())comp=`<div class=composer><p style="margin-top:0">Sign in to join the conversation.</p><button class=btn data-a=signin>Sign in</button></div>`;
+ else if(!canPost())comp='<p class=composer>Your account cannot post right now.</p>';
+ else comp=`<form class=composer id=rform>${rp?`<div class=rt>Replying to <b>${esc(rp.author)}</b> <button type=button class=lnk data-a=cancelreply>Cancel</button></div>`:''}<textarea id=rbody rows=6 aria-label="Your reply" placeholder="Write a considered reply. Markdown works: **bold**, *italic*, > quote, [link](https://…)">${esc(draft)}</textarea><div class=row><span class=hint>Posting as ${esc(who())}. Read the <a href="#guidelines">guidelines</a> first.</span><button class=btn>Post reply</button></div></form>`;
+ return `<section class=band><div class=wrap><div class=read><p class=meta><a href="#cat-${slug(t.cat)}">${esc(t.cat)}</a>${t.pinned?' · Pinned':''}${t.locked?' · Locked':''}${t.hidden?' · Hidden':''}</p><h1>${esc(t.title)}</h1>${ess?`<p class=sub>On the essay <a href="#essay-${ess.slug}">${esc(ess.title)}</a></p>`:''}
+ ${W?`<div class=mod><span class=hint style="align-self:center;margin-right:6px">Moderate:</span><button class=lnk data-a=tpin>${t.pinned?'Unpin':'Pin'}</button><button class=lnk data-a=tlock>${t.locked?'Unlock':'Lock'}</button><button class=lnk data-a=thide>${t.hidden?'Unhide':'Hide'} thread</button><button class="lnk warn" data-a=tdel>Delete thread</button></div>`:''}
+ ${postH(t,t.posts[0],0)}<div style="border-top:1px solid var(--line);margin-top:8px">${tree(t,null)||'<p class=empty>No replies yet. Take the first seat.</p>'}</div>${comp}</div></div></section>`}
+
+function guidelines(){return `<section class=band><div class=wrap><div class="read prose"><h1>Guidelines for the table</h1><p class=sub>This is a place for thinking together, not winning. A few habits make that possible.</p>
+<h2>Argue in good faith</h2><p>Respond to what someone actually said. If you're not sure what they meant, ask before you rebut.</p>
+<h2>Steelman before you strike</h2><p>Before disagreeing, state the other view in a form its holder would accept. If you can't, you aren't ready to argue with it yet.</p>
+<h2>Show your sources</h2><p>Link evidence where you have it. Say plainly when something is your impression rather than a finding.</p>
+<h2>Name what would change your mind</h2><p>Saying in advance what evidence would persuade you is the clearest sign you're open to it.</p>
+<h2>Criticise ideas, not people</h2><p>No insults, sneering, or guessing at motives. Disagreement is welcome; contempt is not.</p>
+<h2>Take your time</h2><p>Long replies are fine. So is coming back tomorrow. Nothing here rewards speed.</p>
+<hr><p>Replies that break these guidelines may be hidden or removed, threads may be locked, and repeat offenders may lose the ability to post. Use <b>Report</b> on any reply that needs a moderator's eye.</p></div></div></section>`}
+function about(){return `<section class=band><div class=wrap><div class=read><h1>About</h1><div class=prose>${md(S.site.about)}</div><p class=sample>This edition is a single page with no server: posts, threads and sign-ins are saved in this browser only. Use Backup on the Writer's desk to move your writing elsewhere.</p></div></div></section>`}
+function nf(){return `<section class=band><div class=wrap><div class=read><h1>Nothing at this seat</h1><p>That page doesn't exist, or it was removed. <a href="#home">Back to the table</a>.</p></div></div></section>`}
+
+function desk(s){
+ if(!W)return `<section class=band><div class=wrap><div class=read><h1>Writer's desk</h1><p>Only the writer can publish essays and moderate.</p><button class=btn data-a=desk>Unlock the desk</button></div></div></section>`;
+ const p=s?S.posts.find(x=>x.slug===s):null;if(s&&!p)return nf();
+ editing=p?p.slug:null;
+ const rep=[];S.threads.forEach(t=>t.posts.forEach(x=>{if(x.rep&&!x.del)rep.push([t,x])}));
+ const mine=[...S.posts].sort((a,b)=>b.date.localeCompare(a.date));
+ return `<section class=band><div class="wrap desk"><form id=eform><h1 style="font-size:40px;margin:0">${p?'Edit essay':'New essay'}</h1>
+ <label for=et>Title</label><input id=et required value="${esc(p?.title)}">
+ <label for=es>Subtitle</label><input id=es value="${esc(p?.subtitle)}">
+ <div class=two><div><label for=eg>Tags, separated by commas</label><input id=eg value="${esc(p?.tags.join(', '))}" placeholder="philosophy, books"></div><div><label for=ed>Date</label><input id=ed type=date value="${p?.date||today()}"></div></div>
+ <div class=two><div><label for=ec>Cover image (optional)</label><input id=ec type=file accept="image/*"></div><div><label>&nbsp;</label><label class=chk><input id=ef type=checkbox ${p?.featured?'checked':''}> Feature on the home page</label>${p?.cover?'<label class=chk><input id=er type=checkbox> Remove current cover</label>':''}</div></div>
+ <div class=tabs><button type=button class="chip${tab==='w'?' on':''}" data-a=tab data-t=w>Write</button><button type=button class="chip${tab==='p'?' on':''}" data-a=tab data-t=p>Preview</button></div>
+ <textarea id=eb rows=20 ${tab==='p'?'hidden':''} aria-label="Essay body in Markdown">${esc(p?.body)}</textarea><div class="preview prose" id=pv ${tab==='w'?'hidden':''}></div>
+ <p class=hint>Markdown: ## heading · **bold** · *italic* · &gt; quote · &gt;&gt; pull quote · - list · [text](https://…) · footnote marker [^1] with a line "[^1]: note" at the end.</p>
+ <div class=row><span>${p?`<button type=button class="lnk warn" data-a=delpost data-s="${p.slug}">Delete essay</button>`:''}</span><span class=acts><button type=submit class="btn g" name=draft value=1 id=sd>Save draft</button><button type=submit class=btn id=pb>${p&&!p.draft?'Update':'Publish'}</button></span></div></form>
+ <aside>
+ <div class=panel><h3>Your essays</h3><ul>${mine.map(x=>`<li><a href="#edit-${x.slug}">${esc(x.title)}</a>${x.draft?' <span class="badge w">Draft</span>':''}</li>`).join('')}</ul>${p?'<p><a class="btn g s" href="#write">New essay</a></p>':''}</div>
+ <div class=panel><h3>Question of the week</h3><form id=qform><label for=qq>Question</label><textarea id=qq rows=3 required></textarea><label for=qc>Category</label><select id=qc>${CATS.map(c=>`<option>${c}</option>`).join('')}</select><p><button class="btn s">Post question</button></p></form></div>
+ <div class=panel><h3>Reports</h3>${rep.length?`<ul>${rep.map(([t,x])=>`<li><a href="#thread-${t.id}">${esc(x.author)}: ${esc(x.body.slice(0,60))}…</a> ×${x.rep} <button class=lnk data-a=dismiss data-t="${t.id}" data-id="${x.id}">Dismiss</button></li>`).join('')}</ul>`:'<p class=hint>Nothing reported.</p>'}</div>
+ <div class=panel><h3>Banned readers</h3>${S.banned.length?`<ul>${S.banned.map(n=>`<li>${esc(n)} <button class=lnk data-a=ban data-n="${esc(n)}">Unban</button></li>`).join('')}</ul>`:'<p class=hint>No one is banned.</p>'}</div>
+ <div class=panel><h3>Site</h3><form id=sform><label for=sn>Site name</label><input id=sn value="${esc(S.site.name)}" required><label for=st>Tagline</label><input id=st value="${esc(S.site.tagline)}"><label for=so>Your name as author</label><input id=so value="${esc(S.site.owner)}" required><label for=sa>About page (Markdown)</label><textarea id=sa rows=6>${esc(S.site.about)}</textarea><p><button class="btn s">Save site</button></p></form></div>
+ <div class=panel><h3>Backup and feed</h3><div class=acts><button class="btn g s" data-a=export>Export data</button><button class="btn g s" data-a=import>Import data</button><button class="btn g s" data-a=rss>RSS feed</button><button class="btn g s" data-a=lock>Leave desk</button></div></div>
+ </aside></div></section>`}
+
+function render(){
+ const h=location.hash.slice(1)||'home';let v;document.title=S.site.name;
+ if(h==='home')v=home();else if(h==='essays')v=essays();else if(h.startsWith('tag-'))v=essays(h.slice(4));
+ else if(h.startsWith('essay-'))v=essay(h.slice(6));else if(h==='talk')v=talk();else if(h.startsWith('cat-'))v=talk(h.slice(4));
+ else if(h.startsWith('thread-'))v=thread(h.slice(7));else if(h==='guidelines')v=guidelines();else if(h==='about')v=about();
+ else if(h==='write')v=desk();else if(h.startsWith('edit-'))v=desk(h.slice(5));else v=nf();
+ $('#app').innerHTML=v;
+ const sec=h.startsWith('essay')||h.startsWith('tag')?'essays':h.startsWith('thread')||h.startsWith('cat')?'talk':h.startsWith('edit')?'write':h;
+ $('#nav').innerHTML=[['home','Home'],['essays','Essays'],['talk','Conversations'],['guidelines','Guidelines'],['about','About']].concat(W?[['write','Desk']]:[]).map(([k,l])=>`<a href="#${k}" class="${k===sec?'on':''}">${l}</a>`).join('');
+ $('#logo').textContent=S.site.name;$('#fname').textContent=S.site.name;$('#ftag').textContent=S.site.tagline;
+ $('#who').innerHTML=W?`<button class="btn g s" data-a=lock>Writer mode on · Leave</button>`:S.user?`<span class=meta>${esc(S.user)}</span> <button class=lnk data-a=signout>Sign out</button>`:`<button class="btn s" data-a=signin>Sign in</button>`;
+ const pv=$('#pv');if(pv&&tab==='p')pv.innerHTML=md($('#eb').value)||'<p class=empty>Nothing to preview.</p>';
+ const rb=$('#rbody');if(rb)rb.oninput=()=>draft=rb.value;
+}
+function go(h){if(location.hash==='#'+h)render();else location.hash=h;scrollTo(0,0)}
+addEventListener('hashchange',()=>{replyTo=null;draft='';tab='w';render();scrollTo(0,0)});
+
+document.addEventListener('selectionchange',()=>{const s=getSelection(),n=s.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement)?.closest('[data-pid]');if(el&&s.toString().trim())lastSel={id:el.dataset.pid,text:s.toString().trim()}});
+const curT=()=>S.threads.find(t=>t.id===location.hash.slice(8));
+const findP=id=>curT()?.posts.find(p=>p.id===id);
+
+const A={
+ close,
+ fn:e=>{const n=document.getElementById('fn-'+e.dataset.n);n&&n.scrollIntoView({behavior:'smooth',block:'center'})},
+ signin:()=>{modal(`<h3>Take a seat</h3><p>Choose the name other readers will see.</p><form id=inform><label for=nm>Display name</label><input id=nm required maxlength=40 autocomplete=nickname><div class=row><button type=button class="btn g" data-a=close>Cancel</button><button class=btn>Sign in</button></div></form>`)},
+ signout:()=>{S.user=null;save();render()},
+ desk:()=>{if(W)return go('write');modal(`<h3>Writer's desk</h3><p>${S.pass?'Enter your passphrase.':'Set a passphrase for the desk on this browser.'}</p><form id=pform><label for=pp>Passphrase</label><input id=pp type=password required minlength=4><div class=row><button type=button class="btn g" data-a=close>Cancel</button><button class=btn>${S.pass?'Unlock':'Set and unlock'}</button></div></form>`)},
+ lock:()=>{W=false;try{sessionStorage.removeItem('lt-w')}catch(e){}go('home');render()},
+ discuss:e=>{let t=threadFor(e.dataset.s);if(!t){const p=S.posts.find(x=>x.slug===e.dataset.s);t=mkThread(p);save()}go('thread-'+t.id)},
+ newthread:()=>{if(!who())return A.signin();if(!canPost())return toast('Your account cannot post right now.');modal(`<h3>Start a thread</h3><form id=tform><label for=tt>Title</label><input id=tt required maxlength=140><label for=tc>Category</label><select id=tc>${CATS.map(c=>`<option>${c}</option>`).join('')}</select><label for=tb>Opening post</label><textarea id=tb rows=7 required placeholder="Set out the question and why it interests you."></textarea><div class=row><button type=button class="btn g" data-a=close>Cancel</button><button class=btn>Start thread</button></div></form>`)},
+ reply:e=>{replyTo=e.dataset.id;render();const r=$('#rbody');r&&(r.focus(),r.scrollIntoView({block:'center'}))},
+ cancelreply:()=>{replyTo=null;render()},
+ quote:e=>{const p=findP(e.dataset.id);if(!p)return;let q=lastSel&&lastSel.id===p.id?lastSel.text:p.body.replace(/^>.*$/gm,'').replace(/\s+/g,' ').trim().slice(0,240);q=q.replace(/\s+/g,' ');draft=(draft?draft+'\n\n':'')+`> ${q}\n> — ${p.author}\n\n`;replyTo=p.id;render();const r=$('#rbody');if(r){r.focus();r.selectionStart=r.value.length}},
+ ins:e=>{const p=findP(e.dataset.id),i=p.ins.indexOf(S.user);i<0?p.ins.push(S.user):p.ins.splice(i,1);save();render()},
+ report:e=>{const p=findP(e.dataset.id);if(p.repBy.includes(S.user))return toast('You already reported this.');p.repBy.push(S.user);p.rep++;save();toast('Thanks. The editor will take a look.')},
+ hide:e=>{const p=findP(e.dataset.id);p.hidden=!p.hidden;save();render()},
+ del:e=>ask('Delete this reply? Replies to it stay visible.','Delete',()=>{findP(e.dataset.id).del=true;save();render()}),
+ ban:e=>{const n=e.dataset.n,i=S.banned.indexOf(n);if(i>=0){S.banned.splice(i,1);save();render();toast(n+' can post again.')}else ask(`Ban ${n}? They won't be able to post or reply.`,'Ban',()=>{S.banned.push(n);save();render()})},
+ tpin:()=>{const t=curT();t.pinned=!t.pinned;save();render()},
+ tlock:()=>{const t=curT();t.locked=!t.locked;save();render()},
+ thide:()=>{const t=curT();t.hidden=!t.hidden;save();render()},
+ tdel:()=>ask('Delete this whole thread and every reply in it? This cannot be undone.','Delete thread',()=>{const t=curT();S.threads=S.threads.filter(x=>x!==t);save();go('talk')}),
+ delpost:e=>ask('Delete this essay and its discussion thread? This cannot be undone.','Delete essay',()=>{const s=e.dataset.s;S.posts=S.posts.filter(p=>p.slug!==s);S.threads=S.threads.filter(t=>t.postId!==s);save();go('write')}),
+ tab:e=>{tab=e.dataset.t;const b=$('#eb'),v=$('#pv');b.hidden=tab==='p';v.hidden=tab==='w';if(tab==='p')v.innerHTML=md(b.value)||'<p class=empty>Nothing to preview.</p>';document.querySelectorAll('[data-a=tab]').forEach(x=>x.classList.toggle('on',x.dataset.t===tab))},
+ dismiss:e=>{const t=S.threads.find(x=>x.id===e.dataset.t),p=t.posts.find(x=>x.id===e.dataset.id);p.rep=0;p.repBy=[];save();render()},
+ export:()=>copyBox('Export data','Copy this text and keep it somewhere safe. Import it on any browser to restore everything.',JSON.stringify(S)),
+ rss:()=>{const base='https://your-domain.example/';const x=`<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(S.site.name)}</title><link>${base}</link><description>${esc(S.site.tagline)}</description>\n`+pub().map(p=>`<item><title>${esc(p.title)}</title><link>${base}#essay-${p.slug}</link><guid>${base}#essay-${p.slug}</guid><pubDate>${new Date(T(p.date)).toUTCString()}</pubDate><description>${esc(p.subtitle||'')}</description></item>`).join('\n')+'\n</channel></rss>';copyBox('RSS feed','Save this as feed.xml beside the page when you host the site, and replace your-domain.example with your address.',x)},
+ import:()=>modal(`<h3>Import data</h3><p>Paste text from Export. This replaces everything stored in this browser.</p><form id=iform><textarea id=ix rows=8 required aria-label="Exported data"></textarea><div class=row><button type=button class="btn g" data-a=close>Cancel</button><button class=btn>Import</button></div></form>`),
+ copy:async()=>{const x=$('#cx');try{await navigator.clipboard.writeText(x.value);toast('Copied.')}catch(e){x.select();toast('Press Ctrl+C or ⌘C to copy.')}}
+};
+function copyBox(h,p,v){modal(`<h3>${h}</h3><p>${p}</p><textarea id=cx rows=10 readonly style="font:13px/1.4 monospace">${esc(v)}</textarea><div class=row><button class="btn g" data-a=close>Close</button><button class=btn data-a=copy>Copy</button></div>`)}
+function mkThread(p){const t={id:'t'+uid(),cat:'Essays',postId:p.slug,title:'Discuss: '+p.title,posts:[P('p'+uid(),null,S.site.owner,'Thread for the essay. Where is it wrong? What did it miss?',today(),new Date().getHours(),{owner:true,ts:Date.now()})]};S.threads.push(t);return t}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a]){e.preventDefault();A[b.dataset.a](b)}else if(e.target.id==='modal')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)close();if(e.key==='Enter'&&e.target.dataset.a==='fn')A.fn(e.target)});
+let sub=null;document.addEventListener('click',e=>{if(e.target.type==='submit')sub=e.target},true);
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target.id,v=id=>$('#'+id).value.trim();
+ if(f==='inform'){const n=v('nm');if(n.toLowerCase()===S.site.owner.toLowerCase())return toast('That name belongs to the author. Choose another.');S.user=n;save();close();render();toast('Welcome to the table, '+n+'.')}
+ if(f==='pform'){const pw=$('#pp').value;if(S.pass&&pw!==S.pass)return toast('That passphrase is not right.');if(!S.pass){S.pass=pw;save()}W=true;try{sessionStorage.setItem('lt-w','1')}catch(x){}close();go('write')}
+ if(f==='tform'){const t={id:'t'+uid(),cat:$('#tc').value,title:v('tt'),posts:[P('p'+uid(),null,who(),v('tb'),today(),0,{ts:Date.now(),owner:W})]};S.threads.push(t);save();close();go('thread-'+t.id)}
+ if(f==='rform'){const b=v('rbody');if(!b)return toast('Write something first.');const t=curT();t.posts.push(P('p'+uid(),replyTo,who(),b,today(),0,{ts:Date.now(),owner:W}));draft='';replyTo=null;save();render();toast('Reply posted.')}
+ if(f==='qform'){S.threads.forEach(t=>{if(t.qotw){t.qotw=false;t.pinned=false}});const q=v('qq');S.threads.push({id:'t'+uid(),cat:$('#qc').value,qotw:true,pinned:true,title:'Question of the Week: '+(q.length>70?q.slice(0,67)+'…':q),posts:[P('p'+uid(),null,S.site.owner,q,today(),0,{ts:Date.now(),owner:true})]});save();render();toast('Question posted and pinned.')}
+ if(f==='sform'){const old=S.site.owner,nw=v('so');Object.assign(S.site,{name:v('sn'),tagline:v('st'),owner:nw,about:$('#sa').value});S.threads.forEach(t=>t.posts.forEach(p=>{if(p.owner&&p.author===old)p.author=nw}));save();render();toast('Site saved.')}
+ if(f==='iform'){try{const d=JSON.parse($('#ix').value);if(!d.posts||!d.threads||!d.site)throw 0;S=d;save();close();render();toast('Imported.')}catch(x){toast('That text is not a valid export.')}}
+ if(f==='eform'){
+  const isDraft=sub&&sub.id==='sd',title=v('et');if(!title)return toast('Give the essay a title.');
+  let p=editing&&S.posts.find(x=>x.slug===editing);const fresh=!p;
+  if(fresh){let s=slug(title),n=2;while(S.posts.some(x=>x.slug===s))s=slug(title)+'-'+n++;p={slug:s};S.posts.push(p)}
+  Object.assign(p,{title,subtitle:v('es'),tags:v('eg').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean),date:$('#ed').value||today(),featured:$('#ef').checked,body:$('#eb').value,draft:isDraft});
+  if(p.featured)S.posts.forEach(x=>{if(x!==p)x.featured=false});
+  if($('#er')?.checked)delete p.cover;
+  const file=$('#ec').files[0];if(file){try{p.cover=await shrink(file)}catch(x){toast('Could not read that image.')}}
+  if(!isDraft){const t=threadFor(p.slug);t?t.title='Discuss: '+p.title:mkThread(p)}
+  save();toast(isDraft?'Draft saved.':'Published.');go(isDraft?'edit-'+p.slug:'essay-'+p.slug)}
+});
+function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,1400/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)})}
+
+load();render();
+}
+</script>
+</body></html>
